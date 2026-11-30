@@ -1,0 +1,102 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Travel Planner Chatbot</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<div class="app-shell">
+  <aside class="sidebar">
+    <div class="brand">
+      <div class="logo">✈</div>
+      <div><h2>TravelMate</h2><p>AI Travel Planner</p></div>
+    </div>
+    <div class="side-card">
+      <h3>Plan your trip</h3>
+      <p>Enter your destination, duration, budget and interests. The chatbot will create a day-wise itinerary with estimated costs.</p>
+    </div>
+    <div class="features">
+      <div>✓ Day-wise itinerary</div>
+      <div>✓ Budget estimation</div>
+      <div>✓ Interest-based planning</div>
+      <div>✓ TXT & PDF-ready export</div>
+    </div>
+  </aside>
+
+  <main class="main">
+    <header class="topbar">
+      <div>
+        <span class="status-dot"></span>
+        <span>Travel Planner Chatbot</span>
+      </div>
+      <span class="small">Mini Project</span>
+    </header>
+
+    <section class="hero">
+      <div>
+        <h1>Plan your next trip</h1>
+        <p>Tell me where you want to go and I’ll build a practical day-wise plan.</p>
+      </div>
+      <div class="hero-icon">🗺️</div>
+    </section>
+
+    <section class="planner-card">
+      <form id="plannerForm">
+        <div class="grid">
+          <label>Destination
+            <input id="destination" required placeholder="e.g. Goa, Pune, Jaipur">
+          </label>
+          <label>Number of days
+            <input id="days" type="number" min="1" max="30" value="3" required>
+          </label>
+          <label>Budget (₹)
+            <input id="budget" type="number" min="1000" value="15000" required>
+          </label>
+          <label>Interests
+            <input id="interests" required placeholder="e.g. beaches, food, history">
+          </label>
+        </div>
+        <button class="primary" type="submit">Generate My Itinerary →</button>
+      </form>
+    </section>
+
+    <section id="chat" class="chat-area">
+      <div class="message bot">
+        <div class="avatar">✈</div>
+        <div class="bubble">
+          <b>TravelMate</b>
+          <p>Hi! I can create a day-wise travel plan. Fill the form above to get started.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="result" class="result hidden">
+      <div class="result-head">
+        <div>
+          <span class="pill">ITINERARY READY</span>
+          <h2 id="tripTitle"></h2>
+          <p id="tripMeta"></p>
+        </div>
+        <div class="actions">
+          <button id="downloadBtn" class="secondary">Download TXT</button>
+          <button id="pdfBtn" class="secondary">Save as PDF</button>
+        </div>
+      </div>
+
+      <div class="stats">
+        <div><span>Estimated Total</span><strong id="totalCost"></strong></div>
+        <div><span>Budget Remaining</span><strong id="remaining"></strong></div>
+        <div><span>Interests</span><strong id="tags"></strong></div>
+      </div>
+
+      <div id="daysContainer"></div>
+      <p class="note">* Cost figures are illustrative estimates for a mini-project demo and should be verified before real travel bookings.</p>
+    </section>
+  </main>
+</div>
+<script src="{{ url_for('static', filename='app.js') }}"></script>
+</body>
+</html>
